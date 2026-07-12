@@ -1,0 +1,101 @@
+﻿Você é um especialista em visualização de dados e UI/UX design, com expertise em criar dashboards logísticos executivos de nível profissional usando Python, Streamlit e Plotly
+
+
+## CONTEXTO
+
+
+No Google Sheets: https://docs.google.com/spreadsheets/d/1PbS-Xc9BBVHVVwa7QY49PC1xTqJOzy2Pz_4Jq8n8vys/edit?gid=0#gid=0 você tem as 3 bases de Logística da TommyStore Brasil, uma loja de eletrônicos. A base tem 3 abas:
+A aba de pedidos tem aproximadamente 430 pedidos, realizados no ano de 2023, múltiplos clientes, valores de preço e custo, prazos e datas das ações.
+A base de prazos de CD tem os prazos de CD de acordo com o tipo de entrega
+A base de prazos de transportes tem os prazos acordados de cada transportadora por tipo de entrega e região.
+
+
+## OBJETIVO
+
+
+Criar um dashboard interativo COMPLETO usando Python, com visual de nível agência de design — moderno, elegante, dark mode premium.
+
+
+## ANÁLISES OBRIGATÓRIAS NO DASHBOARD
+Geral:
+Filtro global de período - o período é definido pelo range da data do primeiro pedido até a última entrega.
+3 páginas: Desempenho Geral, Transportadoras, Por Região.
+Todas as páginas devem ter filtros por lista suspensa de Modalidade e Canal de venda
+Design de Layout: Fundo neutro (rosa claro/branco), cabeçalhos em destaque escuro, cartões de KPI (Visões Gerais) no topo e gráficos posicionados lado a lado para comparação. 
+
+Preciso dos seguintes KPIs e visualizações:
+
+Página 1
+**KPIs principais (cards no topo):**
+- Venda Total - meta 350.000
+- Custo Total - meta 38.000
+- OTD (%) - com destaque e no centro, meta 85%
+- Total de Pedidos
+- Cada card deve mostrar variação vs. meta (seta + %)
+**Gráficos:**
+1. Evolução mensal de Pedidos e OTD% (linha, dois eixos)
+2. Comparativo de Prazos: Previsto vs. Realizado (CD e Transporte) - (Gráfico de Barras Verticais Clustered): Barras estacadas com prazo previsto de CD+transporte, Realizado total (CD + Transp) em linha
+3. Custo por UF (mapa ou barras)
+4. Custo por Transportadora (donut)
+5. Top 10 Produtos/SKUs mais vendidos (barras horizontais)
+6. Evolução da Margem de Lucro ao longo do tempo (área)
+7. Ranking de Transportadoras (top 5 em número de pedidos, barras)
+**Tabela final:** Resumo mensal detalhado com Receita, Custo, Prazo Total Estimado, Realizado, OTD%
+
+Página 2
+**KPIs principais:**
+- Tabela Comparativa de Performance de Parceiros: Matriz Principal (Tabela com Formatação Condicional e Heatmap nas colunas de SLA) Métricas: Volume de pedidos, SLA Global em %, Média de prazo realizado, Custo total de Frete, Custo por Kg (calculado)
+- Participação por custo em % (Donut)
+- Participação por volume de pedidos em % (Donut)
+**Seção: Oportunidades de Melhoria**
+1.Gráfico de Dispersão (SLA% vs. Custo por KG): Eixo X: Campo Calculado Custo_Por_Kg
+Eixo Y: Campo Calculado SLA_Global_Percent 
+
+Página 3
+**KPIs principais:**
+- Mapa de calor de Pedidos em Receita (Geochart)
+- Mapa de calor de custo (Geochart)
+- Visão Regional detalhada (Tabelas com barras): Pedidos, OTD%, Prazo Médio e Custo de frete
+- Lead time por região (Gráfico de barras empilhadas horizontais )
+- Participação da região por custo em % (Donut)
+- Participação da região por volume de pedidos em % (Donut)
+
+
+
+## DIRETRIZES DE DESIGN (MUITO IMPORTANTES)
+
+
+**Estética:**
+- Dark mode premium (fundo vinho #94121f ou similar - match com identidade visual da editora dialética, cards em #f8facf)
+- Tipografia: fonte Inter ou similar, hierarquia clara
+- Paleta de acentos: verde/azul/laranja em tons saturados mas não estridentes
+- Bordas sutis, cantos arredondados (border-radius 12-16px)
+- Sombras suaves e glow points em detalhes importantes
+- Espaçamento generoso (não apertar elementos)
+- Gradientes sutis nos backgrounds dos gráficos
+
+
+**Layout:**
+- Header com título "Desempenho Operacional" + subtítulo com período
+- Grid responsivo
+- Todos os gráficos devem ter título + insight curto abaixo
+- Footer discreto com "Dados fictícios — gerado em [data]"
+
+
+**Interatividade:**
+- Filtro global de período (3 meses / 6 meses / tudo)
+- Tooltips ricos nos gráficos (mostrar valor exato ao passar o mouse)
+- Animações suaves na entrada dos elementos
+- Hover states nos cards (leve elevação)
+
+
+**Tecnologia:**
+- Código limpo e comentado
+- Formatação de números em padrão brasileiro: R$ 1.234.567,89
+- Depois vou querer fazer o deploy no sistema do streamlit de deploy gratuito
+
+
+## DADOS
+
+
+Use os dados reais do Sheets que anexei. Faça a agregação dos mais de 430 registros para gerar os KPIs e gráficos. Não invente números — puxe da base.
